@@ -12,6 +12,7 @@ const client = new MongoClient(mongoUri);
 
 const db = client.db("career-flow");
 const jobCollection = db.collection("jobs");
+const companyCollection = db.collection("companies");
 export async function connectToMongoDB() {
   try {
     await client.connect();
@@ -27,6 +28,16 @@ export async function connectToMongoDB() {
       const result = await jobCollection.insertOne(job);
       res.send(result);
     });
+    app.get("/api/companies", async (req, res) => {
+      const companies = await companyCollection.find().toArray();
+      res.send(companies);
+    });
+    app.post("/api/companies", async (req, res) => {
+      const company = req.body;
+      const result = await companyCollection.insertOne(company);
+      res.send(result);
+    });
+
     return client;
   } catch (err) {
     console.dir(err);
